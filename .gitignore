@@ -3,3 +3,8 @@ __pycache__/
 .env
 *.pyc
 .DS_Store
+
+# Local FRIDAY memory database
+friday_memory.db
+friday_memory.db-shm
+friday_memory.db-wal
