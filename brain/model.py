@@ -18,36 +18,34 @@ class FridayBrain:
         self.memory = FridayMemory()
 
     def detect_memory(self, user_text):
+        # Questions should never create automatic memories.
+        if "?" in user_text:
+            return []
 
         prompt = f"""
 You are FRIDAY's memory extraction system.
 
-Analyze the user's latest message.
+Extract only useful, permanent facts directly stated by the user.
 
-Save only clearly stated, useful facts that are
-likely to remain relevant in future conversations.
+Save:
+- Skills and learning interests
+- Ongoing projects
+- Long-term goals
+- Explicit preferences
 
-Examples:
-- Programming languages the user is learning.
-- Skills and long-term interests.
-- Ongoing personal projects.
-- Explicit preferences.
-- Long-term goals.
+Never:
+- Guess or invent facts
+- Extract temporary details
+- Save sensitive information
+- Include explanations or commentary
 
-IMPORTANT RULES:
-1. Never invent or guess information.
-2. Never extract facts from questions.
-3. Never save temporary conversation details.
-4. Never save sensitive personal information.
-5. Save only facts directly stated by the user.
-6. Return a short, clear statement.
-7. If multiple useful facts exist, return one per line.
-8. If there is nothing useful to save, return NONE.
+If there are no useful facts, return exactly:
+NONE
+
+Otherwise, return only the facts, one per line.
 
 USER MESSAGE:
 {user_text}
-
-MEMORY:
 """
 
         try:
@@ -56,18 +54,15 @@ MEMORY:
                 messages=[
                     {
                         "role": "system",
-                        "content": "Extract user memories accurately. Never invent facts."
+                        "content": "Return only directly stated user facts, one per line. No explanations. Return NONE if there are no useful facts."
                     },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
+                    {"role": "user", "content": prompt}
                 ]
             )
 
             result = response["message"]["content"].strip()
 
-            if result.upper() == "NONE":
+            if not result or result.upper() == "NONE":
                 return []
 
             memories = []
@@ -75,12 +70,27 @@ MEMORY:
             for line in result.splitlines():
                 cleaned = line.strip().lstrip("-•0123456789. ").strip()
 
-                if cleaned and cleaned.upper() != "NONE":
-                    memories.append(cleaned)
+                if not cleaned or cleaned.upper() == "NONE":
+                    continue
+
+                if len(cleaned) > 200:
+                    continue
+
+                if any(phrase in cleaned.lower() for phrase in [
+                    "no useful facts",
+                    "user's message",
+                    "no information was extracted",
+                    "i didn't extract",
+                    "does not contain any useful"
+                ]):
+                    continue
+
+                memories.append(cleaned)
 
             return memories
 
-        except Exception:
+        except Exception as error:
+            print("Memory extraction error:", error)
             return []
 
     def chat(self, user_text):

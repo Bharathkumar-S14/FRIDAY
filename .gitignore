@@ -8,3 +8,5 @@ __pycache__/
 friday_memory.db
 friday_memory.db-shm
 friday_memory.db-wal
+models/
+*.db
