@@ -242,7 +242,9 @@ USER MESSAGE:
             self.memory.remember(item)
 
         # Retrieve long-term memories.
-        memories = self.memory.recall()
+        relevant = self.memory.find(user_text, limit=5)
+        recent = self.memory.recall(limit=8)
+        memories = list(dict.fromkeys(relevant + recent))
 
         messages = self.history.copy()
 
