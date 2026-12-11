@@ -9,6 +9,7 @@ import ollama
 from config.settings import MODEL_NAME
 from brain.personality import SYSTEM_PROMPT
 from brain.memory import FridayMemory
+from tools.router import handle_tool_command
 
 
 class FridayBrain:
@@ -98,6 +99,13 @@ USER MESSAGE:
             return []
 
     def chat(self, user_text):
+        tool_reply = handle_tool_command(user_text)
+
+        if tool_reply is not None:
+            self.memory.log_message("user", user_text)
+            self.memory.log_message("assistant", tool_reply)
+            return tool_reply
+
         recap = re.search(
             r"what did we (?:talk|speak|discuss)",
             user_text.lower()

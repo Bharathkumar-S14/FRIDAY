@@ -10,3 +10,4 @@ friday_memory.db-shm
 friday_memory.db-wal
 models/
 *.db
+logs/
