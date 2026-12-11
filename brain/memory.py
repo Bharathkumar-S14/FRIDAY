@@ -127,3 +127,35 @@ class FridayMemory:
             return matches[0]
 
         return None
+
+    # ---- Conversation history ----
+    def _ensure_log(self):
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS conversations (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    role TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+            """)
+
+    def log_message(self, role, content):
+        self._ensure_log()
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                "INSERT INTO conversations (role, content, created_at) "
+                "VALUES (?, ?, ?)",
+                (role, content, datetime.now().isoformat())
+            )
+
+    # Messages saved before a given time (i.e. earlier sessions).
+    def past_messages(self, before, limit=20):
+        self._ensure_log()
+        with sqlite3.connect(self.db_path) as conn:
+            rows = conn.execute(
+                "SELECT role, content FROM conversations "
+                "WHERE created_at < ? ORDER BY id DESC LIMIT ?",
+                (before, limit)
+            ).fetchall()
+        return list(reversed(rows))

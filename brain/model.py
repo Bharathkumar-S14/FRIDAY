@@ -2,6 +2,7 @@
 # brain/model.py
 
 import re
+from datetime import datetime
 
 import ollama
 
@@ -18,6 +19,7 @@ class FridayBrain:
         ]
 
         self.memory = FridayMemory()
+        self.session_start = datetime.now().isoformat()
 
     def detect_memory(self, user_text):
         # Questions should never create automatic memories.
@@ -96,6 +98,52 @@ USER MESSAGE:
             return []
 
     def chat(self, user_text):
+        recap = re.search(
+            r"what did we (?:talk|speak|discuss)",
+            user_text.lower()
+        )
+
+        if recap:
+            reply = self._recap()
+        else:
+            reply = self._respond(user_text)
+
+        self.memory.log_message("user", user_text)
+        self.memory.log_message("assistant", reply)
+        return reply
+
+    def _recap(self):
+        past = self.memory.past_messages(self.session_start, limit=20)
+
+        if not past:
+            return "Sir, I have no earlier conversations saved yet."
+
+        transcript = "\n".join(
+            f"{role}: {text[:300]}" for role, text in past
+        )
+
+        try:
+            response = ollama.chat(
+                model=MODEL_NAME,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "Summarize the topics in this earlier "
+                                   "conversation in one or two short "
+                                   "sentences, speaking to the user as "
+                                   "'you'. Use only what is in the "
+                                   "transcript. Do not add disclaimers, "
+                                   "apologies or remarks about your own "
+                                   "memory or abilities."
+                    },
+                    {"role": "user", "content": transcript}
+                ]
+            )
+            return response["message"]["content"].strip()
+        except Exception:
+            return "Sir, I couldn't summarize that right now."
+
+    def _respond(self, user_text):
 
         # Show saved memories.
         command = user_text.strip().lower()
