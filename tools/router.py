@@ -4,23 +4,89 @@
 import re
 
 from tools.system_control import open_app, list_apps
+from tools import file_manager
+
+_pending_delete = None
+
+FILLER = re.compile(
+    r"^(?:(?:okay|hey|please|friday)[\s,]+)+", re.IGNORECASE
+)
+
+
+def _clean(user_text):
+    text = user_text.strip().rstrip(".?!").strip()
+    return FILLER.sub("", text)
+
+
+def _name(raw):
+    name = raw.strip().strip("\"'")
+    return re.sub(r"\s+dot\s+", ".", name, flags=re.IGNORECASE)
 
 
 def handle_tool_command(user_text):
-    text = re.sub(r"[^a-z0-9\s]", " ", user_text.lower())
-    words = [
-        w for w in text.split()
-        if w not in ("friday", "okay", "please", "hey")
-    ]
-    text = " ".join(words)
+    global _pending_delete
 
-    if text in ("what apps can you open", "list apps"):
+    text = _clean(user_text)
+    plain = re.sub(r"[^a-z0-9\s]", " ", text.lower())
+    plain = " ".join(plain.split())
+
+    # A delete is waiting for confirmation.
+    if _pending_delete is not None:
+        target = _pending_delete
+        _pending_delete = None
+
+        if plain in ("confirm", "yes", "yes confirm", "yes delete it",
+                     "confirm delete", "do it"):
+            return file_manager.delete_item(target)
+
+        if plain in ("cancel", "no", "stop"):
+            return "Cancelled, sir. Nothing was deleted."
+
+    # Apps
+    if plain in ("what apps can you open", "list apps"):
         return list_apps()
 
     match = re.match(
-        r"^(?:open|launch|start)\s+(?:the\s+)?(.+?)(?:\s+app)?$", text
+        r"^(?:open|launch|start)\s+(?:the\s+)?(.+?)(?:\s+app)?$", plain
     )
     if match:
         return open_app(match.group(1))
+
+    # Files
+    if plain in ("list files", "show files", "show my files",
+                 "list my files", "what files do i have"):
+        return file_manager.list_files()
+
+    match = re.match(
+        r"^list files in\s+(?:the\s+)?(?:folder\s+)?(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return file_manager.list_files(_name(match.group(1)))
+
+    match = re.match(
+        r"^(?:create|make)\s+(?:a\s+|new\s+)*folder"
+        r"(?:\s+(?:called|named))?\s+(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return file_manager.create_folder(_name(match.group(1)))
+
+    match = re.match(
+        r"^read\s+(?:the\s+)?file\s+(.+)$", text, re.IGNORECASE
+    )
+    if match:
+        return file_manager.read_file(_name(match.group(1)))
+
+    match = re.match(
+        r"^delete\s+(?:the\s+)?(?:file\s+|folder\s+)?(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        name = _name(match.group(1))
+        ok, message = file_manager.prepare_delete(name)
+        if ok:
+            _pending_delete = name
+        return message
 
     return None
