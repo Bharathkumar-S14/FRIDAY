@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F.R.I.D.A.Y.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>F.R.I.D.A.Y.</h1>
+    <span id="clock"></span>
+  </header>
+
+  <main>
+    <section class="panel" id="system">
+      <h2>System</h2>
+      <ul>
+        <li>AI model <b>llama3.1:8b</b></li>
+        <li>Voice <b id="s-voice">Online</b></li>
+        <li>Memory <b id="s-memory">Online</b></li>
+        <li>Wake phrase <b>Okay Friday</b></li>
+      </ul>
+      <h2>Task monitor</h2>
+      <p class="muted">No active tasks</p>
+    </section>
+
+    <section id="core-area">
+      <div id="core" class="standby" title="Click to preview states">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="orb"></div>
+      </div>
+      <div id="state-label">STANDBY</div>
+      <div id="bars"></div>
+    </section>
+
+    <section class="panel" id="chat">
+      <h2>Conversation</h2>
+      <div id="messages"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

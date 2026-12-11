@@ -7,6 +7,11 @@ import re
 import time
 import difflib
 import collections
+import threading
+
+import uvicorn
+
+import ui_state
 import wave
 import tempfile
 import subprocess
@@ -72,6 +77,7 @@ def get_clock_response(user_text):
 
 def listen_to_user():
 
+    ui_state.set_state("listening")
     print("\nFRIDAY: Listening... Speak now!", flush=True)
 
     audio = sd.rec(
@@ -263,6 +269,7 @@ def is_wake_phrase(text):
 
 
 def wait_for_wake_phrase():
+    ui_state.set_state("standby")
     print("\nFRIDAY is in standby. Say OKAY FRIDAY.", flush=True)
 
     pre_roll = collections.deque(maxlen=3)  # keeps the start of speech
@@ -317,8 +324,26 @@ def wait_for_wake_phrase():
                 print("\nFRIDAY WAKE PHRASE DETECTED!")
                 return text
 
+def start_dashboard():
+    from server import app
+    config = uvicorn.Config(
+        app, host="127.0.0.1", port=8000, log_level="warning"
+    )
+    threading.Thread(
+        target=uvicorn.Server(config).run, daemon=True
+    ).start()
+    print("Dashboard: http://localhost:8000")
+
+
+def speak(text):
+    ui_state.add_message("friday", text)
+    ui_state.set_state("speaking")
+    subprocess.run(["say", "-v", "Tara", text], check=False)
+
+
 def main():
 
+    start_dashboard()
     friday = FridayBrain()
     spotter = create_wakeword_spotter()
 
@@ -337,10 +362,7 @@ def main():
             if not active:
                 wait_for_wake_phrase()
 
-                subprocess.run(
-                    ["say", "-v", "Tara", "Yes, sir?"],
-                    check=False
-                )
+                speak("Yes, sir?")
 
                 active = True
 
@@ -351,8 +373,12 @@ def main():
                 continue
 
             print("\nYOU:", user_text)
+            ui_state.add_message("you", user_text)
 
-            command = normalize_command(user_text)
+            command = " ".join(
+                w for w in normalize_command(user_text).split()
+                if w not in ("friday", "okay", "please")
+            )
 
             # Return to standby.
             if command in [
@@ -364,10 +390,7 @@ def main():
                 reply = "Standing by, sir."
                 print("\nFRIDAY:", reply)
 
-                subprocess.run(
-                    ["say", "-v", "Tara", reply],
-                    check=False
-                )
+                speak(reply)
 
                 active = False
                 continue
@@ -383,14 +406,12 @@ def main():
 
                 print("\nFRIDAY:", reply)
 
-                subprocess.run(
-                    ["say", "-v", "Tara", reply],
-                    check=False
-                )
+                speak(reply)
 
                 break
 
             # Real Mac date and time.
+            ui_state.set_state("thinking")
             reply = get_clock_response(user_text)
 
             # Otherwise use FRIDAY's AI brain.
@@ -399,10 +420,7 @@ def main():
 
             print("\nFRIDAY:", reply)
 
-            subprocess.run(
-                ["say", "-v", "Tara", reply],
-                check=False
-            )
+            speak(reply)
 
     except KeyboardInterrupt:
         print("\nFRIDAY: Voice session ended.")
