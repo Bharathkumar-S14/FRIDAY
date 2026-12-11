@@ -1,6 +1,8 @@
 
 # brain/model.py
 
+import re
+
 import ollama
 
 from config.settings import MODEL_NAME
@@ -138,6 +140,37 @@ USER MESSAGE:
 
             return "Sir, I couldn't find that exact memory."
 
+
+        # Voice-friendly memory commands.
+        voice_remember = re.match(
+            r"^(?:please\s+)?remember(?:\s+that)?[\s,:]+(.+)$",
+            user_text.strip(),
+            re.IGNORECASE
+        )
+
+        if voice_remember:
+            content = voice_remember.group(1).strip().rstrip(".")
+
+            if self.memory.remember(content):
+                return "Understood, sir. I'll remember that."
+
+            return "Sir, I already have that information saved."
+
+        voice_forget = re.match(
+            r"^(?:please\s+)?forget(?:\s+that)?[\s,:]+(.+)$",
+            user_text.strip(),
+            re.IGNORECASE
+        )
+
+        if voice_forget:
+            removed = self.memory.forget_matching(
+                voice_forget.group(1)
+            )
+
+            if removed:
+                return f"Done, sir. I've forgotten: {removed}"
+
+            return "Sir, I couldn't find a matching memory."
 
         # Explicit memory command.
         if user_text.lower().startswith("remember:"):

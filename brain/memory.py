@@ -91,3 +91,39 @@ class FridayMemory:
             )
 
         return cursor.rowcount > 0
+
+    # Find memories that share words with the query.
+    def find(self, query, limit=5):
+        import re
+
+        words = [
+            w for w in re.findall(r"[a-z0-9]+", query.lower())
+            if len(w) > 2
+        ]
+
+        if not words:
+            return []
+
+        with sqlite3.connect(self.db_path) as conn:
+            rows = conn.execute(
+                "SELECT content FROM memories"
+            ).fetchall()
+
+        scored = []
+        for (content,) in rows:
+            lowered = content.lower()
+            score = sum(1 for w in words if w in lowered)
+            if score:
+                scored.append((score, content))
+
+        scored.sort(key=lambda item: item[0], reverse=True)
+        return [content for _, content in scored[:limit]]
+
+    # Forget the memory that best matches a spoken description.
+    def forget_matching(self, query):
+        matches = self.find(query, limit=1)
+
+        if matches and self.forget(matches[0]):
+            return matches[0]
+
+        return None
