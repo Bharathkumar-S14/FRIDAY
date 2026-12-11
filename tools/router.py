@@ -6,6 +6,7 @@ import re
 from tools.system_control import open_app, list_apps
 from tools import file_manager
 from tools.web_search import search_web
+from tools.summarizer import summarize_url, summarize_file
 
 _pending_delete = None
 
@@ -60,6 +61,21 @@ def handle_tool_command(user_text):
     )
     if match:
         return search_web(match.group(1))
+
+    # Summaries
+    match = re.match(
+        r"^summari[sz]e\s+(?:the\s+)?(?:page\s+|link\s+|website\s+|article\s+|url\s+)?(https?://\S+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return summarize_url(match.group(1))
+
+    match = re.match(
+        r"^summari[sz]e\s+(?:the\s+)?(?:file|document|pdf)\s+(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return summarize_file(_name(match.group(1)))
 
     # Files
     if plain in ("list files", "show files", "show my files",

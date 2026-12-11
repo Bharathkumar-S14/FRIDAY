@@ -37,6 +37,7 @@ primp==2.0.2
 pycparser==3.12
 pydantic==2.14.4
 pydantic_core==2.50.5
+pypdf==7.3.1
 pypinyin==0.55.0
 PyYAML==6.0.4
 regex==2026.12.6
