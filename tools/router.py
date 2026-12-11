@@ -5,6 +5,7 @@ import re
 
 from tools.system_control import open_app, list_apps
 from tools import file_manager
+from tools.web_search import search_web
 
 _pending_delete = None
 
@@ -51,6 +52,14 @@ def handle_tool_command(user_text):
     )
     if match:
         return open_app(match.group(1))
+
+    # Web search
+    match = re.match(
+        r"^(?:search(?:\s+the)?(?:\s+web|\s+internet|\s+online)?(?:\s+for)?|look up|google)\s+(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return search_web(match.group(1))
 
     # Files
     if plain in ("list files", "show files", "show my files",
