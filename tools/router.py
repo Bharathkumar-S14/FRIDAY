@@ -7,6 +7,7 @@ from tools.system_control import open_app, list_apps
 from tools import file_manager
 from tools.web_search import search_web
 from tools.summarizer import summarize_url, summarize_file
+from tools.reminders import handle_reminder_command
 
 _pending_delete = None
 
@@ -76,6 +77,11 @@ def handle_tool_command(user_text):
     )
     if match:
         return summarize_file(_name(match.group(1)))
+
+    # Reminders and tasks
+    reminder_reply = handle_reminder_command(text)
+    if reminder_reply is not None:
+        return reminder_reply
 
     # Files
     if plain in ("list files", "show files", "show my files",

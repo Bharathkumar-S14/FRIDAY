@@ -12,6 +12,7 @@ import threading
 import uvicorn
 
 import ui_state
+from tools.reminder_alerts import start_reminder_alerts
 import wave
 import tempfile
 import subprocess
@@ -344,6 +345,7 @@ def speak(text):
 def main():
 
     start_dashboard()
+    start_reminder_alerts(speak)
     friday = FridayBrain()
     spotter = create_wakeword_spotter()
 
