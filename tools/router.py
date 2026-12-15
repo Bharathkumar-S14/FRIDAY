@@ -9,6 +9,7 @@ from tools.web_search import search_web
 from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
+from tools.routines import handle_routine_command
 from tools.script_runner import list_scripts, prepare_run, run_script
 
 _pending_delete = None
@@ -42,7 +43,7 @@ def handle_tool_command(user_text):
         _pending_delete = None
 
         if plain in ("confirm", "yes", "yes confirm", "yes delete it",
-                     "confirm delete", "do it"):
+                     "confirm delete", "do it", "proceed", "go ahead", "confirmed"):
             return file_manager.delete_item(target)
 
         if plain in ("cancel", "no", "stop"):
@@ -53,12 +54,17 @@ def handle_tool_command(user_text):
         target = _pending_run
         _pending_run = None
 
-        if plain in ("confirm", "yes", "yes confirm", "do it",
+        if plain in ("confirm", "yes", "yes confirm", "do it", "proceed", "go ahead", "confirmed",
                      "confirm run", "yes run it"):
             return run_script(target)
 
         if plain in ("cancel", "no", "stop"):
             return "Cancelled, sir. Nothing was run."
+
+    # Routines
+    routine_reply = handle_routine_command(plain)
+    if routine_reply is not None:
+        return routine_reply
 
     # Scripts
     if plain in ("list scripts", "show scripts", "what scripts do i have"):
