@@ -9,8 +9,10 @@ from tools.web_search import search_web
 from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
+from tools.script_runner import list_scripts, prepare_run, run_script
 
 _pending_delete = None
+_pending_run = None
 
 FILLER = re.compile(
     r"^(?:(?:okay|hey|please|friday)[\s,]+)+", re.IGNORECASE
@@ -28,7 +30,7 @@ def _name(raw):
 
 
 def handle_tool_command(user_text):
-    global _pending_delete
+    global _pending_delete, _pending_run
 
     text = _clean(user_text)
     plain = re.sub(r"[^a-z0-9\s]", " ", text.lower())
@@ -45,6 +47,31 @@ def handle_tool_command(user_text):
 
         if plain in ("cancel", "no", "stop"):
             return "Cancelled, sir. Nothing was deleted."
+
+    # A script run is waiting for confirmation.
+    if _pending_run is not None:
+        target = _pending_run
+        _pending_run = None
+
+        if plain in ("confirm", "yes", "yes confirm", "do it",
+                     "confirm run", "yes run it"):
+            return run_script(target)
+
+        if plain in ("cancel", "no", "stop"):
+            return "Cancelled, sir. Nothing was run."
+
+    # Scripts
+    if plain in ("list scripts", "show scripts", "what scripts do i have"):
+        return list_scripts()
+
+    match = re.match(
+        r"^run\s+(?:the\s+)?(?:script\s+)?(.+)$", text, re.IGNORECASE
+    )
+    if match:
+        name, message = prepare_run(_name(match.group(1)))
+        if name:
+            _pending_run = name
+        return message
 
     # Volume and music
     media_reply = handle_media_command(plain)
