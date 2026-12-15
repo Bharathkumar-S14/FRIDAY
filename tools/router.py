@@ -8,6 +8,7 @@ from tools import file_manager
 from tools.web_search import search_web
 from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
+from tools.media_control import handle_media_command
 
 _pending_delete = None
 
@@ -44,6 +45,11 @@ def handle_tool_command(user_text):
 
         if plain in ("cancel", "no", "stop"):
             return "Cancelled, sir. Nothing was deleted."
+
+    # Volume and music
+    media_reply = handle_media_command(plain)
+    if media_reply is not None:
+        return media_reply
 
     # Apps
     if plain in ("what apps can you open", "list apps"):
