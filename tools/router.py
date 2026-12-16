@@ -10,6 +10,8 @@ from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
 from tools.routines import handle_routine_command
+from agent.planner import make_plan, describe_plan
+from agent.executor import agent_session
 from tools.script_runner import list_scripts, prepare_run, run_script
 
 _pending_delete = None
@@ -60,6 +62,20 @@ def handle_tool_command(user_text):
 
         if plain in ("cancel", "no", "stop"):
             return "Cancelled, sir. Nothing was run."
+
+    # Agent plan execution
+    agent_reply = agent_session.handle(plain)
+    if agent_reply is not None:
+        return agent_reply
+
+    # Agent plan preview
+    match = re.match(
+        r"^plan\s+(?:for\s+|to\s+)?(.+)$", text, re.IGNORECASE
+    )
+    if match:
+        plan, problems = make_plan(match.group(1))
+        agent_session.store(plan, problems)
+        return describe_plan(plan, problems)
 
     # Routines
     routine_reply = handle_routine_command(plain)
