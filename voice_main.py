@@ -77,6 +77,9 @@ def get_clock_response(user_text):
 
 
 def listen_to_user():
+    if PTT is not None:
+        return listen_push_to_talk()
+
 
     ui_state.set_state("listening")
     print("\nFRIDAY: Listening... Speak now!", flush=True)
@@ -270,6 +273,9 @@ def is_wake_phrase(text):
 
 
 def wait_for_wake_phrase():
+    if PTT is not None:
+        return None
+
     ui_state.set_state("standby")
     print("\nFRIDAY is in standby. Say OKAY FRIDAY.", flush=True)
 
@@ -325,6 +331,62 @@ def wait_for_wake_phrase():
                 print("\nFRIDAY WAKE PHRASE DETECTED!")
                 return text
 
+# ---- Push to talk ----
+
+PUSH_TO_TALK = True  # set to False to go back to the wake phrase
+PTT = None
+PTT_MAX_SECONDS = 30
+
+
+def init_push_to_talk():
+    global PTT
+
+    if not PUSH_TO_TALK:
+        return
+
+    from ptt import PushToTalk
+
+    PTT = PushToTalk()
+    print("Push to talk: hold the RIGHT Option key, speak, then release.")
+
+
+def listen_push_to_talk():
+    ui_state.set_state("standby")
+    print("\nFRIDAY: Hold the right Option key and speak.", flush=True)
+    PTT.wait_for_press()
+
+    ui_state.set_state("listening")
+    print("FRIDAY: Listening... release the key when done.", flush=True)
+    chunks = []
+    start = time.time()
+
+    with sd.InputStream(
+        samplerate=RATE, channels=1, dtype="float32", blocksize=CHUNK_SIZE
+    ) as mic:
+        while PTT.held.is_set() and time.time() - start < PTT_MAX_SECONDS:
+            data, _ = mic.read(CHUNK_SIZE)
+            chunks.append(data.reshape(-1))
+
+    if not chunks:
+        return None
+
+    audio = np.concatenate(chunks)
+
+    if len(audio) / RATE < 0.4:
+        return None
+
+    peak = float(np.max(np.abs(audio)))
+    rms = float(np.sqrt(np.mean(audio ** 2)))
+
+    if peak < 0.005 or rms < 0.003:
+        print("FRIDAY: I couldn't hear you clearly.")
+        return None
+
+    print("FRIDAY: Understanding your voice...")
+    text = transcribe_audio(audio)
+    return text or None
+
+
 def start_dashboard():
     from server import app
     config = uvicorn.Config(
@@ -346,13 +408,14 @@ def main():
 
     start_dashboard()
     start_reminder_alerts(speak)
+    init_push_to_talk()
     friday = FridayBrain()
-    spotter = create_wakeword_spotter()
+    spotter = None if PUSH_TO_TALK else create_wakeword_spotter()
 
     print("=" * 40)
     print("       FRIDAY VOICE ASSISTANT")
     print("=" * 40)
-    print("Wake phrase: OKAY FRIDAY")
+    print("Push to talk: right Option key" if PUSH_TO_TALK else "Wake phrase: OKAY FRIDAY")
     print("Press Ctrl+C to exit.")
 
     active = False
@@ -364,7 +427,8 @@ def main():
             if not active:
                 wait_for_wake_phrase()
 
-                speak("Yes, sir?")
+                if PTT is None:
+                    speak("Yes, sir?")
 
                 active = True
 
