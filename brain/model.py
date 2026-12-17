@@ -9,6 +9,7 @@ import ollama
 from config.settings import MODEL_NAME
 from brain.personality import SYSTEM_PROMPT
 from brain.memory import FridayMemory
+from tools.projects import project_context
 from tools.router import handle_tool_command
 
 
@@ -255,6 +256,11 @@ USER MESSAGE:
         memories = list(dict.fromkeys(relevant + recent))
 
         messages = self.history.copy()
+        project_notes = project_context(user_text)
+
+        if project_notes:
+            messages.insert(1, {"role": "system", "content": project_notes})
+
 
         if memories:
 

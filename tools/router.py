@@ -10,6 +10,7 @@ from tools.research import research_topic
 from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
+from tools.projects import handle_project_command
 from tools.routines import handle_routine_command
 from agent.planner import make_plan, describe_plan
 from agent.executor import agent_session
@@ -95,6 +96,11 @@ def handle_tool_command(user_text):
         if name:
             _pending_run = name
         return message
+
+    # Projects
+    project_reply = handle_project_command(text)
+    if project_reply is not None:
+        return project_reply
 
     # Volume and music
     media_reply = handle_media_command(plain)
