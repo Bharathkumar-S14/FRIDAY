@@ -11,6 +11,7 @@ from tools.script_runner import _find as find_script, run_script
 from tools.summarizer import summarize_file, summarize_url
 from tools.system_control import ALLOWED_APPS, open_app
 from tools.web_search import search_web
+from tools.research import research_topic
 
 TOOLS = {
     "open_app": {
@@ -24,6 +25,12 @@ TOOLS = {
         "params": {"query": "str"},
         "risk": "safe",
         "run": lambda a: search_web(a["query"]),
+    },
+    "research": {
+        "description": "Research a topic online and save a report",
+        "params": {"topic": "str"},
+        "risk": "safe",
+        "run": lambda a: research_topic(a["topic"]),
     },
     "summarize_url": {
         "description": "Summarize a public web page",
@@ -131,6 +138,10 @@ def validate_step(step):
                 return None, f"{name}: {key} is empty"
 
         clean[key] = value
+
+    if name == "summarize_url" and not clean["url"].startswith(
+            ("http://", "https://")):
+        return None, "summarize_url needs a real web address"
 
     if name == "run_routine" and clean["name"] not in ROUTINES:
         return None, f"unknown routine {clean['name']}"

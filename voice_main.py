@@ -29,7 +29,7 @@ from brain.model import FridayBrain
 
 RATE = 16000
 DURATION = 7
-WHISPER_MODEL = "mlx-community/whisper-base.en-mlx"
+WHISPER_MODEL = "mlx-community/whisper-small.en-mlx"
 ROOT = Path(__file__).resolve().parent
 
 MODEL_DIR = (

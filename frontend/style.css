@@ -76,3 +76,15 @@ main {
 @keyframes spin  { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { transform: scale(1.12); } }
 @keyframes bar   { to { height: 44px; } }
+
+.plan-goal { color: #fff; font-size: 13px; margin-bottom: 8px; }
+.plan-step { display: flex; gap: 8px; font-size: 12px; padding: 4px 0; color: #6fb8cc; }
+.step-icon { width: 14px; text-align: center; }
+.plan-step.running { color: #ffc400; }
+.plan-step.running .step-icon { animation: pulse 1s ease-in-out infinite; }
+.plan-step.done { color: #00ffa6; }
+.plan-step.failed { color: #ff5c5c; }
+.plan-step.waiting { color: #ffc400; }
+.plan-step.skipped { color: #4d7f8f; }
+.plan-await { margin-top: 10px; padding: 8px; border: 1px solid #ffc400; border-radius: 6px; color: #ffc400; font-size: 12px; }
+.plan-summary { margin-top: 10px; color: #6fb8cc; font-size: 12px; }

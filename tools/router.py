@@ -6,6 +6,7 @@ import re
 from tools.system_control import open_app, list_apps
 from tools import file_manager
 from tools.web_search import search_web
+from tools.research import research_topic
 from tools.summarizer import summarize_url, summarize_file
 from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
@@ -107,8 +108,16 @@ def handle_tool_command(user_text):
     match = re.match(
         r"^(?:open|launch|start)\s+(?:the\s+)?(.+?)(?:\s+app)?$", plain
     )
-    if match:
+    if match and not match.group(1).startswith("plan"):
         return open_app(match.group(1))
+
+    # Research
+    match = re.match(
+        r"^(?:research|do research on|write (?:a )?report on)\s+(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return research_topic(match.group(1))
 
     # Web search
     match = re.match(
