@@ -10,6 +10,7 @@ from config.settings import MODEL_NAME
 from brain.personality import SYSTEM_PROMPT
 from brain.memory import FridayMemory
 from tools.projects import project_context
+from brain.modes import mode_prompt
 from tools.router import handle_tool_command
 
 
@@ -256,6 +257,11 @@ USER MESSAGE:
         memories = list(dict.fromkeys(relevant + recent))
 
         messages = self.history.copy()
+        style = mode_prompt()
+
+        if style:
+            messages.insert(1, {"role": "system", "content": style})
+
         project_notes = project_context(user_text)
 
         if project_notes:
