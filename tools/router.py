@@ -5,6 +5,7 @@ import re
 
 from tools.system_control import open_app, list_apps
 from tools import file_manager
+from tools.daily import handle_daily_command
 from tools.web_search import search_web
 from tools.research import research_topic
 from tools.summarizer import summarize_url, summarize_file
@@ -12,6 +13,7 @@ from tools.reminders import handle_reminder_command
 from tools.media_control import handle_media_command
 from tools.projects import handle_project_command
 from brain.modes import handle_mode_command
+from tools.privacy import handle_privacy_command
 from tools.routines import handle_routine_command
 from agent.planner import make_plan, describe_plan
 from agent.executor import agent_session
@@ -41,6 +43,11 @@ def handle_tool_command(user_text):
     text = _clean(user_text)
     plain = re.sub(r"[^a-z0-9\s]", " ", text.lower())
     plain = " ".join(plain.split())
+
+    # Daily planner (also takes over during a plan-tomorrow session)
+    daily_reply = handle_daily_command(text, plain)
+    if daily_reply is not None:
+        return daily_reply
 
     # A delete is waiting for confirmation.
     if _pending_delete is not None:
@@ -97,6 +104,11 @@ def handle_tool_command(user_text):
         if name:
             _pending_run = name
         return message
+
+    # Privacy test
+    private_reply = handle_privacy_command(plain)
+    if private_reply is not None:
+        return private_reply
 
     # Modes
     mode_reply = handle_mode_command(plain)

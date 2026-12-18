@@ -12,6 +12,7 @@ import threading
 import uvicorn
 
 import ui_state
+from tools.privacy import is_private
 from tools.reminder_alerts import start_reminder_alerts
 import wave
 import tempfile
@@ -398,8 +399,9 @@ def start_dashboard():
     print("Dashboard: http://localhost:8000")
 
 
-def speak(text):
-    ui_state.add_message("friday", text)
+def speak(text, show=True):
+    if show:
+        ui_state.add_message("friday", text)
     ui_state.set_state("speaking")
     subprocess.run(["say", "-v", "Tara", text], check=False)
 
@@ -484,9 +486,12 @@ def main():
             if reply is None:
                 reply = friday.chat(user_text)
 
-            print("\nFRIDAY:", reply)
-
-            speak(reply)
+            if is_private():
+                print("\nFRIDAY: (private reply, spoken only)")
+                speak(reply, show=False)
+            else:
+                print("\nFRIDAY:", reply)
+                speak(reply)
 
     except KeyboardInterrupt:
         print("\nFRIDAY: Voice session ended.")

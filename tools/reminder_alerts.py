@@ -6,6 +6,7 @@ import threading
 import time
 
 from tools.reminders import due_reminders
+from tools.daily import due_daily_events
 from tools.safety import log_action
 
 CHECK_SECONDS = 20
@@ -33,6 +34,10 @@ def start_reminder_alerts(speak):
                     log_action("reminder_alert", text, "fired")
                     _notify(text)
                     speak(f"Sir, a reminder: {text}")
+                for text in due_daily_events():
+                    log_action("daily_alert", text[:60], "fired")
+                    _notify(text)
+                    speak(text)
             except Exception as error:
                 print("Reminder alert error:", error)
             time.sleep(CHECK_SECONDS)

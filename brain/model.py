@@ -12,6 +12,7 @@ from brain.memory import FridayMemory
 from tools.projects import project_context
 from brain.modes import mode_prompt
 from tools.router import handle_tool_command
+from tools.privacy import reset_private, is_private
 
 
 class FridayBrain:
@@ -101,11 +102,13 @@ USER MESSAGE:
             return []
 
     def chat(self, user_text):
+        reset_private()
         tool_reply = handle_tool_command(user_text)
 
         if tool_reply is not None:
-            self.memory.log_message("user", user_text)
-            self.memory.log_message("assistant", tool_reply)
+            if not is_private():
+                self.memory.log_message("user", user_text)
+                self.memory.log_message("assistant", tool_reply)
             return tool_reply
 
         recap = re.search(
