@@ -5,6 +5,7 @@ import re
 
 from tools.system_control import open_app, list_apps
 from tools import file_manager
+from tools.pdf_qa import ask_notes
 from tools.daily import handle_daily_command
 from tools.web_search import search_web
 from tools.research import research_topic
@@ -170,6 +171,14 @@ def handle_tool_command(user_text):
     reminder_reply = handle_reminder_command(text)
     if reminder_reply is not None:
         return reminder_reply
+
+    # Notes and PDFs
+    match = re.match(
+        r"^ask\s+(?:my\s+|the\s+)?(?:notes|pdfs?|documents?)\s*[:,]?\s+(.+)$",
+        text, re.IGNORECASE
+    )
+    if match:
+        return ask_notes(match.group(1))
 
     # Files
     if plain in ("list files", "show files", "show my files",
