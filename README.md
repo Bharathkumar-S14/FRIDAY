@@ -78,6 +78,12 @@ Mic -> Whisper -> command router -> tools / agent / local LLM (Ollama)
 
 macOS will ask for Microphone access, and push-to-talk needs Input Monitoring for your terminal app. The first run downloads the Whisper model (about 0.5 GB). Web search, summaries and research need internet; everything else works offline.
 
+## Run it like an app (macOS)
+
+- `friday_app.py` runs FRIDAY as a menu bar app: a status icon, Open dashboard, Pause push-to-talk and Quit
+- `friday_background.command` starts it; add it to Login Items so FRIDAY is ready after every login
+- Hold the right Option key in any app to talk
+
 ## Example commands
 
 | Say or type | What happens |
