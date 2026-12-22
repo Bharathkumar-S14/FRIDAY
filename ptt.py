@@ -13,6 +13,7 @@ class PushToTalk:
     def __init__(self, key=PTT_KEY):
         self.key = key
         self.held = threading.Event()
+        self.enabled = True
         self.listener = keyboard.Listener(
             on_press=self._on_press, on_release=self._on_release
         )
@@ -20,7 +21,7 @@ class PushToTalk:
         self.listener.start()
 
     def _on_press(self, key):
-        if key == self.key:
+        if key == self.key and self.enabled:
             self.held.set()
 
     def _on_release(self, key):
