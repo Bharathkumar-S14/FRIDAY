@@ -11,3 +11,5 @@ friday_memory.db-wal
 models/
 *.db
 logs/
+frontend/assets/
+friday_model.txt

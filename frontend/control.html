@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F.R.I.D.A.Y. - System &amp; Control</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark"><i></i></div>
+      <div>
+        <div class="logo">F.R.I.D.A.Y.</div>
+        <div class="tag">SYSTEM &amp; CONTROL</div>
+      </div>
+    </div>
+    <div class="motto">YOUR MAC &middot; YOUR AI &middot; YOUR CONTROL</div>
+    <div class="clockbox">
+      <div id="date" class="dim"></div>
+      <div id="clock"></div>
+    </div>
+    <div class="sysicons">
+      <span class="pill"><span id="net-dot" class="dot"></span><span id="net-text">CONNECTING</span></span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="index.html">Study Hub</a>
+    <a href="control.html" class="active">System &amp; Control</a>
+    <a class="soon" title="Coming soon">Project Dev</a>
+    <a class="soon" title="Coming soon">Document Lab</a>
+  </nav>
+
+  <main class="cgrid">
+    <section class="panel wide">
+      <h2><span class="ttl">Mac System Monitor</span><span id="proc" class="dim"></span></h2>
+      <div class="gauges">
+        <div class="gauge" id="g-cpu"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">CPU</div><div class="gsub">&nbsp;</div></div>
+        <div class="gauge" id="g-mem"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">MEMORY</div><div class="gsub">&nbsp;</div></div>
+        <div class="gauge" id="g-bat"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">BATTERY</div><div class="gsub">&nbsp;</div></div>
+        <div class="gauge" id="g-disk"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">STORAGE</div><div class="gsub">&nbsp;</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ttl">Engines &amp; Services</span></h2>
+      <div id="services"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ttl">AI Model Control</span></h2>
+      <div class="field">
+        <select id="model-select"></select>
+        <button id="model-use">Use this model</button>
+      </div>
+      <p id="model-note" class="dim small"></p>
+      <p class="dim small">Only models stored on this Mac are listed. Cloud models are hidden.</p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ttl">Controls</span></h2>
+      <div class="row">
+        <div><b>Start FRIDAY at login</b><span class="dim small">Adds or removes the login item. No commands needed.</span></div>
+        <label class="switch"><input type="checkbox" id="t-login"><span></span></label>
+      </div>
+      <div class="row">
+        <div><b>Microphone (push-to-talk)</b><span class="dim small">Off means the right Option key does nothing.</span></div>
+        <label class="switch"><input type="checkbox" id="t-mic"><span></span></label>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="control.js"></script>
+</body>
+</html>
