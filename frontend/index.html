@@ -6,34 +6,32 @@
   <title>F.R.I.D.A.Y.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="hub.css">
 </head>
-<body>
+<body data-state="standby">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
       <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
-      <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 4h18v18H3zM16 2v4M8 2v4M3 10h18"/></symbol>
-      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
-      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></symbol>
       <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
-      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
-      <symbol id="i-calc" viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
-      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
       <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
-      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></symbol>
       <symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
       <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
     </defs>
   </svg>
 
   <header class="topbar">
     <div class="brand">
-      <div class="mark"><i></i></div>
+      <div class="mark" id="mark"><i></i></div>
       <div>
         <div class="logo">F.R.I.D.A.Y.</div>
         <div class="tag">PERSONAL AI COMMAND CENTER</div>
@@ -54,6 +52,7 @@
       <span class="pill"><span id="net-dot" class="dot"></span><span id="net-text">CONNECTING</span></span>
     </div>
   </header>
+
   <nav class="nav">
     <a href="index.html" class="active">Study Hub</a>
     <a href="control.html">System &amp; Control</a>
@@ -61,114 +60,132 @@
     <a class="soon" title="Coming soon">Document Lab</a>
   </nav>
 
-  <main class="grid">
-    <section class="panel" id="p-sched">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-calendar"/></svg>Today's Schedule</span><span id="sched-day" class="dim"></span></h2>
-      <div id="schedule" class="scroll"></div>
-    </section>
-
-    <section class="panel" id="p-focus">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-target"/></svg>Focus Mode</span><span id="pomo-count" class="dim"></span></h2>
-      <div class="tabs" id="tabs">
-        <button data-mode="focus" class="active">FOCUS</button>
-        <button data-mode="short">SHORT BREAK</button>
-        <button data-mode="long">LONG BREAK</button>
+  <section class="voicebar">
+    <label class="cmd">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="cmd" maxlength="300" placeholder="Ask F.R.I.D.A.Y. or give a command...">
+      <kbd>&#8984;K</kbd>
+    </label>
+    <div class="vb-mid">
+      <div class="vb-status"><span id="vb-dot" class="dot on"></span><span id="vb-mode">CONNECTING</span></div>
+      <div id="vb-wave" class="wavebars"></div>
+      <div class="vb-text">
+        <div><span class="dim">YOU</span> <span id="vb-you">-</span></div>
+        <div><span class="dim">FRIDAY</span> <span id="vb-bot">-</span></div>
       </div>
-      <div class="stage">
-        <div class="side l">SAME<br>STUDENT<br>DIFFERENT<br>RESULTS<span class="bar"></span></div>
-        <div class="dial">
-          <svg viewBox="0 0 200 200" class="timer-svg">
-            <defs>
-              <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#27b5ff"/>
-                <stop offset="50%" stop-color="#27b5ff"/>
-                <stop offset="50%" stop-color="#ffa31a"/>
-                <stop offset="100%" stop-color="#ffa31a"/>
-              </linearGradient>
-            </defs>
-            <g id="ticks"></g>
-            <circle class="ring-bg" cx="100" cy="100" r="88"/>
-            <circle class="ring-in" cx="100" cy="100" r="72"/>
-            <path class="ring-fg" id="ring-fg" pathLength="100" d="M100 12 A88 88 0 1 1 99.99 12"/>
-          </svg>
-          <div class="timer-text">
-            <div id="timer-label">FOCUS</div>
-            <div id="timer-time">25:00</div>
-            <div class="dim small">DEEP WORK<br>BRIGHTER FUTURE</div>
+    </div>
+    <button id="vb-mute" class="vbtn">Mute</button>
+    <button id="vb-listen" class="vbtn primary">Listen</button>
+  </section>
+
+  <main class="hub">
+    <div class="col">
+      <section class="panel a-gold">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-sun"/></svg>Daily AI Briefing</span><span id="br-date" class="dim"></span></h2>
+        <div id="br-greet" class="br-greet"></div>
+        <div id="br-line" class="br-line dim"></div>
+        <div id="br-chips" class="chips"></div>
+        <div class="quote">&ldquo;Consistent effort compounds into extraordinary results.&rdquo;</div>
+      </section>
+
+      <section class="panel a-blue">
+        <h2>
+          <span class="ttl"><svg class="ic"><use href="#i-calendar"/></svg>Today's Schedule</span>
+          <span class="mini-timer"><span id="mt-label">FOCUS TIMER</span><button id="mt-toggle">&#9654;</button><b id="mt-time">25:00</b><button id="mt-reset" title="Reset">&#8634;</button></span>
+        </h2>
+        <div id="schedule" class="sched"></div>
+      </section>
+
+      <section class="panel a-pink">
+        <h2><span
+           class="ttl"><svg class="ic"><use href="#i-chart"/></svg>Learning Analytics</span><span class="dim">TODAY</span></h2>
+        <div class="learn">
+          <div class="ringbox">
+            <svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" id="lr-fg" pathLength="100" cx="50" cy="50" r="40"/></svg>
+            <div class="gval" id="lr-text">0m</div>
+          </div>
+          <div class="learn-text">
+            <div id="lr-sub">of 90 min focus goal</div>
+            <div class="dim small" id="lr-sessions">0 focus sessions today</div>
+            <div class="dim small" id="lr-meta"></div>
+            <div id="subjects" class="subjects"></div>
+            <p class="dim small">Say: "log 30 minutes of Python" to add study time.</p>
           </div>
         </div>
-        <div class="side r">
-          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          FOCUSED<br>CALM<br>PRODUCTIVE<span class="bar o"></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel a-cyan">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-doc"/></svg>Document Intelligence Lab</span><button id="btn-askdocs" class="mini-btn">Ask my notes</button></h2>
+        <div class="drop">
+          <svg class="ic big"><use href="#i-doc"/></svg>
+          <div>Your notes folder</div>
+          <div class="dim small">Click a file to summarize it. Drag and drop upload arrives in the next stage.</div>
         </div>
-      </div>
-      <div class="controls">
-        <button id="btn-reset" title="Reset">&#8634;</button>
-        <button id="btn-toggle" class="big" title="Start / pause">&#9654;</button>
-        <button id="btn-skip" title="Skip">&raquo;</button>
-      </div>
-    </section>
+        <div id="docs-list" class="chips"></div>
+      </section>
 
-    <section class="panel" id="p-friday">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-chat"/></svg>F.R.I.D.A.Y.<span class="subt">YOUR AI STUDY ASSISTANT</span></span><span id="status" class="status">&bull; CONNECTING</span></h2>
-      <div class="fr-top">
-        <div id="orb-wrap" class="standby">
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="orb"></div>
+      <section class="panel a-orange">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-check"/></svg>Priority Tasks</span><span id="task-progress" class="dim"></span></h2>
+        <div id="tasks" class="tasklist"></div>
+        <div class="addrow"><input id="task-input" maxlength="120" placeholder="+ Add a task and press Enter"></div>
+      </section>
+
+      <section class="panel a-green">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-code"/></svg>Project Development Monitor</span><button class="mini-btn" data-cmd="Open VS Code">Open VS Code</button></h2>
+        <div class="proj-title">Your projects</div>
+        <p class="dim small">Milestones, git activity and bug tracking arrive in the next stage.</p>
+        <div class="row-btns"><button class="mini-btn" data-cmd="List projects">List projects</button></div>
+      </section>
+
+      <section class="panel a-purple">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-bot"/></svg>AI Agent Activity Monitor</span><span id="ag-state" class="state-pill ok">IDLE</span></h2>
+        <div id="agent-plan"></div>
+        <div id="agent-list" class="alist"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel a-teal">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-cpu"/></svg>Mac System Monitor</span><span id="proc" class="dim"></span></h2>
+        <div class="gauges mini">
+          <div class="gauge" id="g-cpu"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">CPU</div><div class="gsub">&nbsp;</div></div>
+          <div class="gauge" id="g-mem"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">MEMORY</div><div class="gsub">&nbsp;</div></div>
+          <div class="gauge" id="g-bat"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">BATTERY</div><div class="gsub">&nbsp;</div></div>
+          <div class="gauge" id="g-disk"><svg viewBox="0 0 100 100"><circle class="gbg" cx="50" cy="50" r="40"/><circle class="gfg" pathLength="100" cx="50" cy="50" r="40"/></svg><div class="gval">--</div><div class="glab">STORAGE</div><div class="gsub">&nbsp;</div></div>
         </div>
-        <div class="bubble">
-          <div id="greet" class="strong"></div>
-          <div id="bubble-text" class="dim">Hold the right Option key and speak, or use the buttons below.</div>
+        <div class="tiles">
+          <div class="tile"><span class="dim">OLLAMA ENGINE</span><b id="sys-ollama">--</b></div>
+          <div class="tile"><span class="dim">VOICE ENGINE</span><b id="sys-voice">--</b></div>
         </div>
-      </div>
-      <div id="state-label" class="state">STANDBY</div>
-      <div class="hint">Hold the right Option key and speak</div>
-      <div class="quick">
-        <button data-act="ask"><svg class="ic"><use href="#i-chat"/></svg><span>Ask Anything</span></button>
-        <button data-act="summarize"><svg class="ic"><use href="#i-doc"/></svg><span>Summarize</span></button>
-        <button data-act="solve"><svg class="ic"><use href="#i-sigma"/></svg><span>Solve</span></button>
-        <button data-act="plan"><svg class="ic"><use href="#i-calendar"/></svg><span>Plan</span></button>
-        <button data-act="motivate"><svg class="ic"><use href="#i-zap"/></svg><span>Motivate</span></button>
-      </div>
-    </section>
+      </section>
 
-    <section class="panel" id="p-tasks">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-check"/></svg>Priority Tasks</span><span id="task-progress" class="dim"></span></h2>
-      <div id="tasks" class="scroll"></div>
-      <div id="task-monitor"></div>
-      <div class="addrow"><input id="task-input" maxlength="120" placeholder="+ Add a task and press Enter"></div>
-    </section>
-
-    <section class="panel" id="p-exam">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-clock"/></svg>Exam Countdown</span></h2>
-      <div class="exam-name dim">No exam added yet</div>
-      <div class="cd">
-        <div><b>--</b><span>DAYS</span></div>
-        <div><b>--</b><span>HOURS</span></div>
-        <div><b>--</b><span>MIN</span></div>
-        <div><b>--</b><span>SEC</span></div>
-      </div>
-      <p class="dim small">Exam tracking arrives in the next stage.</p>
-    </section>
-
-    <section class="panel" id="p-stats">
-      <div class="hero">
-        <div class="emblem"><i></i><i></i><i></i></div>
-        <div class="hq">CONSISTENCY<br>OVER PERFECTION.<div class="credit">MY DAILY BALANCE PLAN</div></div>
-        <div class="srows">
-          <div class="srow"><span>PLAN DONE</span><b id="st-plan">0/0</b></div>
-          <div class="srow"><span>TASKS PENDING</span><b id="st-tasks">0</b></div>
-          <div class="srow"><span>FOCUS SESSIONS</span><b id="st-sessions">0</b></div>
-          <div class="srow"><span>FOCUS TIME</span><b id="st-focus">0m</b></div>
+      <section class="panel a-blue">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-sliders"/></svg>AI Model Control Centre</span><a href="control.html" class="link">Manage models</a></h2>
+        <div class="model-row"><b id="model-name">--</b><span id="model-pill" class="state-pill">--</span></div>
+        <div class="dim small">Workflow routines</div>
+        <div class="row-btns">
+          <button class="mini-btn" data-cmd="Run study mode">Study mode</button>
+          <button class="mini-btn" data-cmd="Run work mode">Work mode</button>
+          <button class="mini-btn" data-cmd="Run good morning">Good morning</button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="panel" id="p-tools">
-      <h2><span class="ttl"><svg class="ic"><use href="#i-grid"/></svg>Quick Tools</span></h2>
-      <div class="tools" id="tools"></div>
-    </section>
+      <section class="panel a-pink">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-db"/></svg>Memory Quick Access</span></h2>
+        <input id="mem-search" class="search" placeholder="Search FRIDAY's memory...">
+        <div id="mem-list" class="mlist"></div>
+      </section>
+
+      <section class="panel a-orange">
+        <h2><span class="ttl"><svg class="ic"><use href="#i-shield"/></svg>Privacy &amp; Permission Centre</span><a href="control.html" class="link">Manage</a></h2>
+        <div class="prow"><div><b>Microphone access</b><span class="dim small">Allow voice input (right Option key)</span></div><label class="switch"><input type="checkbox" id="t-mic"><span></span></label></div>
+        <div class="prow"><div><b>File access</b><span class="dim small">Workspace folder only</span></div><span class="state-pill ok">ALWAYS</span></div>
+        <div class="prow"><div><b>Auto-approvals</b><span class="dim small">Deletes and scripts always ask first</span></div><span class="state-pill ok">OFF</span></div>
+        <div class="prow"><div><b>Action log</b><span class="dim small">Every action is recorded locally</span></div><span class="state-pill ok">ON</span></div>
+      </section>
+    </div>
   </main>
 
   <aside id="drawer" class="drawer hidden">

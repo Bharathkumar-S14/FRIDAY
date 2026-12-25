@@ -5,6 +5,7 @@ import re
 
 from tools.system_control import open_app, list_apps
 from tools import file_manager
+from tools.learning import handle_learning_command
 from tools.pdf_qa import ask_notes
 from tools.daily import handle_daily_command
 from tools.web_search import search_web
@@ -49,6 +50,11 @@ def handle_tool_command(user_text):
     daily_reply = handle_daily_command(text, plain)
     if daily_reply is not None:
         return daily_reply
+
+    # Study log
+    learning_reply = handle_learning_command(text, plain)
+    if learning_reply is not None:
+        return learning_reply
 
     # A delete is waiting for confirmation.
     if _pending_delete is not None:

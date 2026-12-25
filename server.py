@@ -8,8 +8,9 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-import ui_state
+import overview_data
 import system_data
+import ui_state
 from dashboard_data import today_data
 from tools.privacy import is_private
 
@@ -48,6 +49,14 @@ class ChatIn(BaseModel):
     text: str = Field(min_length=1, max_length=500)
 
 
+class ModelIn(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+
+
+class FlagIn(BaseModel):
+    enabled: bool
+
+
 @app.get("/api/state")
 def api_state(request: Request):
     _check_host(request)
@@ -58,6 +67,12 @@ def api_state(request: Request):
 def api_today(request: Request):
     _check_host(request)
     return today_data()
+
+
+@app.get("/api/overview")
+def api_overview(request: Request):
+    _check_host(request)
+    return overview_data.overview()
 
 
 @app.post("/api/chat")
@@ -87,12 +102,10 @@ def api_chat(body: ChatIn, request: Request):
     return {"ok": True}
 
 
-class ModelIn(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-
-
-class FlagIn(BaseModel):
-    enabled: bool
+@app.post("/api/listen")
+def api_listen(request: Request):
+    _check_post(request)
+    return {"ok": overview_data.listen_now()}
 
 
 @app.get("/api/system")
